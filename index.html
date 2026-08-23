@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Prajwal Gupta | Quality Engineer & Quality Documentation Specialist</title>
+
+  <meta name="description"
+        content="Prajwal Gupta - Quality Engineer providing SOP, inspection checklist, RCA, CAPA, quality documentation and manufacturing quality support.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b1120;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 17, 32, 0.95);
+      border-bottom: 1px solid #1f2937;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-content {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(56,189,248,0.15), transparent 30%),
+        radial-gradient(circle at 20% 80%, rgba(99,102,241,0.12), transparent 30%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid #334155;
+      border-radius: 30px;
+      color: #7dd3fc;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 6vw, 70px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: #38bdf8;
+    }
+
+    .hero p {
+      color: #94a3b8;
+      font-size: 18px;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #07111f;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      border: 1px solid #334155;
+      color: #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    /* PROFILE CARD */
+    .profile-card {
+      border: 1px solid #1e293b;
+      background: #111827;
+      border-radius: 20px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #172554;
+      border: 2px solid #38bdf8;
+      font-size: 40px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .profile-card h3 {
+      margin-bottom: 5px;
+    }
+
+    .profile-card p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      padding: 15px;
+      background: #0b1120;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      color: #38bdf8;
+    }
+
+    .stat small {
+      color: #94a3b8;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #94a3b8;
+    }
+
+    /* SERVICES */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service {
+      background: #111827;
+      border: 1px solid #1f2937;
+      padding: 28px;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: #38bdf8;
+    }
+
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .service h3 {
+      margin-bottom: 10px;
+    }
+
+    .service p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .about-text p {
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 9px 13px;
+      border-radius: 7px;
+      background: #111827;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    /* PROCESS */
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .number {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: #172554;
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .process-step p {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      text-align: center;
+      max-width: 750px;
+      margin: auto;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 20px;
+      padding: 50px 30px;
+    }
+
+    .contact-box p {
+      color: #94a3b8;
+      margin: 15px auto 25px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #1f2937;
+      padding: 25px 0;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .process {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        padding-top: 60px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        padding: 25px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="container nav-content">
+      <div class="logo">Prajwal<span>.</span></div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="tag">QUALITY ENGINEERING • MANUFACTURING • DOCUMENTATION</div>
+
+        <h1>
+          Quality that makes<br>
+          <span>processes better.</span>
+        </h1>
+
+        <p>
+          I help manufacturing and engineering businesses improve their
+          quality documentation, inspection processes and problem-solving
+          systems through practical and easy-to-use solutions.
+        </p>
+
+        <div class="buttons">
+          <a href="#services" class="btn btn-primary">View Services</a>
+          <a href="#contact" class="btn btn-secondary">Work With Me</a>
+        </div>
+      </div>
+
+
+      <div class="profile-card">
+
+        <div class="avatar">PG</div>
+
+        <h3>Prajwal Gupta</h3>
+
+        <p>Quality Engineer & Manufacturing Quality Specialist</p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>7+</strong>
+            <small>Years Experience</small>
+          </div>
+
+          <div class="stat">
+            <strong>QA</strong>
+            <small>Quality Focus</small>
+          </div>
+
+          <div class="stat">
+            <strong>SOP</strong>
+            <small>Documentation</small>
+          </div>
+
+          <div class="stat">
+            <strong>RCA</strong>
+            <small>Problem Solving</small>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SERVICES -->
+  <section id="services">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>My Services</h2>
+        <p>Practical quality solutions for manufacturing and engineering businesses.</p>
+      </div>
+
+      <div class="services">
+
+        <div class="service">
+          <div class="service-icon">📋</div>
+          <h3>SOP & Work Instructions</h3>
+          <p>
+            Clear and practical SOPs, work instructions and process
+            documentation designed for real production environments.
+          </p>
+        </div>
+
+        <div class="service">
+          <div class="service-icon">🔍</div>
+          <h3>Inspection Checklists</h3>
+          <p>
+            Incoming, in-process and final inspection checklists
+            customized according to your product and process.
+          </p>
+        </div>
+
+        <div class="service">
+          <div class="service-icon">🛠️</div>
+          <h3>RCA & CAPA</h3>
+          <p>
+            Structured root cause analysis, corrective action and
+            preventive action documentation.
+          </p>
+        </div>
+
+        <div class="service">
+          <div class="service-icon">📊</div>
+          <h3>Excel Quality Trackers</h3>
+          <p>
+            Easy-to-use quality dashboards and trackers for defects,
+            inspections, KPIs and process monitoring.
+          </p>
+        </div>
+
+        <div class="service">
+          <div class="service-icon">⚙️</div>
+          <h3>Manufacturing Quality</h3>
+          <p>
+            Support for process improvement, quality control,
+            inspection systems and manufacturing documentation.
+          </p>
+        </div>
+
+        <div class="service">
+          <div class="service-icon">📈</div>
+          <h3>Quality Improvement</h3>
+          <p>
+            Support using 7 QC Tools, Six Sigma concepts and
+            structured problem-solving methods.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+  <section id="about">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>Experience-driven quality support.</p>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-text">
+
+          <p>
+            I am a Quality Engineer with extensive experience in
+            manufacturing and quality management.
+          </p>
+
+          <p>
+            My focus is on creating practical quality systems that
+            production teams can actually use — from SOPs and
+            inspection processes to RCA, CAPA and KPI tracking.
+          </p>
+
+          <p>
+            I work with a process-oriented approach and aim to make
+            quality documentation clear, simple and effective.
+          </p>
+
+        </div>
+
+
+        <div>
+
+          <h3 style="margin-bottom:20px;">Skills & Expertise</h3>
+
+          <div class="skills">
+
+            <span class="skill">Quality Assurance</span>
+            <span class="skill">Quality Control</span>
+            <span class="skill">SOP</span>
+            <span class="skill">Work Instructions</span>
+            <span class="skill">RCA</span>
+            <span class="skill">CAPA</span>
+            <span class="skill">7 QC Tools</span>
+            <span class="skill">Six Sigma</span>
+            <span class="skill">Process Improvement</span>
+            <span class="skill">Inspection</span>
+            <span class="skill">Manufacturing</span>
+            <span class="skill">Excel</span>
+            <span class="skill">Quality KPI</span>
+            <span class="skill">Traceability</span>
+            <span class="skill">3D Printing</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PROCESS -->
+  <section id="process">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>How I Work</h2>
+        <p>A simple and transparent approach.</p>
+      </div>
+
+      <div class="process">
+
+        <div class="process-step">
+          <div class="number">01</div>
+          <h3>Understand</h3>
+          <p>
+            Understand your product, process and quality requirement.
+          </p>
+        </div>
+
+        <div class="process-step">
+          <div class="number">02</div>
+          <h3>Analyze</h3>
+          <p>
+            Identify the documentation or quality problem that needs
+            to be solved.
+          </p>
+        </div>
+
+        <div class="process-step">
+          <div class="number">03</div>
+          <h3>Develop</h3>
+          <p>
+            Create practical documents, formats and quality solutions.
+          </p>
+        </div>
+
+        <div class="process-step">
+          <div class="number">04</div>
+          <h3>Deliver</h3>
+          <p>
+            Deliver clear, professional and easy-to-use final work.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="contact-box">
+
+        <h2>Let's Work Together</h2>
+
+        <p>
+          Need help with SOPs, quality documentation, inspection
+          checklists, RCA/CAPA or manufacturing quality processes?
+          Let's discuss your requirement.
+        </p>
+
+        <div class="buttons" style="justify-content:center;">
+          <a href="https://www.linkedin.com/" target="_blank"
+             class="btn btn-primary">
+            Connect on LinkedIn
+          </a>
+
+          <a href="#services" class="btn btn-secondary">
+            View Services
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      © 2026 Prajwal Gupta. Quality Engineering & Manufacturing Quality Services.
+    </div>
+  </footer>
+
+
+</body>
+</html>
