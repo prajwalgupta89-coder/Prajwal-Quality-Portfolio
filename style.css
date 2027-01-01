@@ -28,7 +28,7 @@ nav .solid { background: var(--yellow); color: var(--ink); border-radius: 22px; 
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .intro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
-.intro h1 { font-size: clamp(1.9rem, min(4.2vw, 6.2vh), 4rem); line-height: 1; font-weight: 800; font-stretch: 118%; letter-spacing: -.03em; }
+.intro h1 { font-size: clamp(1.5rem, min(7vw, 6.2vh), 4rem); line-height: 1; font-weight: 800; font-stretch: 118%; letter-spacing: -.03em; }
 .intro p { font-size: clamp(1rem, 1.5vw, 1.3rem); margin-top: .7em; }
 .intro .hint { margin-top: 2em; font-size: 1rem; font-weight: 650; color: var(--yellow); }
 .captions li { position: absolute; left: 41vw; top: 71%; width: min(540px, 54vw); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
@@ -40,6 +40,10 @@ nav .solid { background: var(--yellow); color: var(--ink); border-radius: 22px; 
   .captions { position: absolute; inset: auto 0 0; height: 33%; background: var(--blue); opacity: var(--inside, 0); }
   .captions li { left: 20px; right: 20px; top: 20px; width: auto; }
   .captions p { font-size: 1.05rem; }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .captions h2 { font-size: 1.35rem; }
+  .captions p { font-size: .95rem; line-height: 1.4; margin-top: .3em; }
 }
 @media (max-width: 640px) {
   nav a:not(.solid) { display: none; }
