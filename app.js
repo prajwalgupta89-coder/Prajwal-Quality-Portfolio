@@ -1,7 +1,7 @@
 // Scroll scenes. The page reads fine without this file: `moving` on <html>
 // switches the sections from a plain layout to the pinned, animated one.
 import { ART, LIVE, paint } from './art.js';
-import { lab } from './lab.js';
+import { lab, orbit } from './lab.js';
 import { gsap, ScrollTrigger, Lenis, Engine, Bodies, Body, Composite } from './assets/vendor/motion.min.js';
 
 const $ = id => document.getElementById(id), root = document.documentElement;
@@ -40,7 +40,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const dome of document.querySelectorAll('.dome'))
     gsap.fromTo(dome, { scaleY: 1 }, { scaleY: 0, ease: 'none', scrollTrigger: { trigger: dome.parentElement, start: 'top 75%', end: 'top 5%', scrub: true } });
   ScrollTrigger.refresh();
+
+  // the menu steps aside while you read down, and returns when you scroll up
+  let from = scrollY;
+  lenis.on('scroll', () => {
+    const y = scrollY; if (Math.abs(y - from) < 24) return;
+    root.classList.toggle('reading', y > from && y > innerHeight * .5); from = y;
+  });
 }
+
+// on a phone the day-to-day duties start folded, one tap away
+if (narrow()) for (const d of document.querySelectorAll('.what details')) d.open = false;
+
 
 /* ---------- Opening ---------- */
 
@@ -48,29 +59,15 @@ function opening(scene) {
   const open = $('open'), q = s => open.querySelector(s);
   const hero = q('.hero'), man = q('.portrait'), head = q('.headline'), aside = q('.aside');
   const facts = q('.facts'), each = [...facts.children], sky = q('.sky'), text = q('.arch-text'), about = q('.about');
-  const strip = $('strip'), cards = [4, 0, 3, 5, 1, 7, 6].map(i => {
-    const full = paint(ART[i]), el = document.createElement('canvas'); el.width = 512; el.height = 384;
-    el.getContext('2d').drawImage(full, 0, 0, 512, 384); strip.append(el); return el;
-  });
-
-  let drift = 0, scroll = 0;
-  gsap.ticker.add((t, ms) => {
-    if (scroll > .32) return;
-    drift += ms * .00006;
-    const n = cards.length, w = strip.clientHeight * 4 / 3 * 1.12;
-    cards.forEach((el, i) => {
-      let x = (i + drift + scroll * 5) % n; if (x > n / 2) x -= n;
-      el.style.transform = `translate3d(calc(-50% + ${x * w}px), ${x * x * 5}px, ${x * x * 26}px) rotateY(${-x * 13}deg) rotateZ(${x * 1.5}deg)`;
-    });
-  });
+  const giant = q('.giant');
+  orbit(gsap);
   man.animate([{ translate: '-50% 12%', opacity: 0 }, { translate: '-50% 0', opacity: 1 }], { duration: 1100, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  gsap.from(cards, { opacity: 0, duration: .8, stagger: .06, delay: .25 });
 
   scene(open, 4.4, p => {
-    scroll = p;
     const W = innerWidth, H = open.firstElementChild.clientHeight, small = narrow();
     const rise = span(p, .1, .3), close = span(p, .32, .5), reopen = span(p, .68, .84);
     man.style.transform = `translateY(${-rise * H * .1}px) scale(${1 + p * .25})`;
+    giant.style.transform = `translate(-50%, ${-rise * H * .16}px) scale(${1 + p * .5})`;
     head.style.transform = `translateY(${-p * H * .5}px)`; aside.style.transform = `translateY(${-p * H * .35}px)`;
     hero.style.visibility = rise >= 1 ? 'hidden' : 'visible';
 
@@ -126,8 +123,8 @@ function skills() {
   let W = 0, H = 0, walls = [], on = false, started = false, held = null, scrollV = 0;
   const balls = lis.map((el, i) => {
     const words = el.textContent.split(' '), longest = Math.max(...words.map(w => w.length));
-    const f = narrow() ? .7 : 1, r = Math.round((26 + longest * 3.7 + (words.length > 1 ? 4 : 0)) * f);
-    el.style.width = el.style.height = `${r * 2}px`; el.style.fontSize = `${Math.round(15.5 * (f < 1 ? .84 : 1))}px`;
+    const f = narrow() ? .7 : innerWidth >= 1600 ? 1.35 : 1, r = Math.round((26 + longest * 3.7 + (words.length > 1 ? 4 : 0)) * f);
+    el.style.width = el.style.height = `${r * 2}px`; el.style.fontSize = `${Math.round(15.5 * (f < 1 ? .84 : f))}px`;
     el.style.visibility = 'hidden';
     return { el, r, i };
   });

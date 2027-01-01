@@ -1,5 +1,5 @@
-// The AI and software section: one cloud of points that takes the shape of each
-// offer as you scroll. Plain WebGL, no library.
+// Clouds of points, in plain WebGL. The opening has rings that turn behind the
+// portrait; the AI section has one cloud that takes the shape of each offer.
 const TAU = Math.PI * 2, R = Math.random, pick = a => a[Math.floor(R() * a.length)];
 const on = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);                       // a point on a line
 const ring = (cx, cy, z, r) => { const a = R() * TAU; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, z]; };
@@ -48,52 +48,67 @@ const SHAPES = [
   },
 ];
 
-const VERT = `attribute vec4 a,b;attribute vec3 s;uniform float k,t,px;uniform vec2 at,size,tilt;varying vec2 v;
+// rings tilted like orbits, for the opening
+const ORBITS = [() => {
+  const i = Math.floor(R() * 4), a = R() * TAU, r = [.62, .8, 1, 1.24][i] + (R() - .5) * (R() < .25 ? .1 : .012), t = [.5, -.3, .22, -.14][i];
+  const x = Math.cos(a) * r, z = Math.sin(a) * r; return [x, z * Math.sin(t) + x * t * .5, z * Math.cos(t), (a * 2 + i) % TAU < .5 ? 1 : 0];
+}];
+
+const VERT = `attribute vec4 a,b;attribute vec3 s;uniform float k,t,px,spin;uniform vec2 at,size,tilt;varying vec2 v;
 void main(){float m=smoothstep(0.,1.,clamp(k*1.6-s.x*.6,0.,1.));vec3 p=mix(a.xyz,b.xyz,m);float w=sin(m*3.14159);
 p+=w*vec3(sin(s.y*40.+t),cos(s.z*37.+t*1.1),sin(s.x*43.-t))*.42;p+=sin(t*1.3+s*60.)*.006;
 float scan=exp(-pow((p.y-(mod(t*.45,3.2)-1.6))*9.,2.));
-float y=.45*sin(t*.35)+tilt.x,x=.16+tilt.y;p.xz=mat2(cos(y),sin(y),-sin(y),cos(y))*p.xz;p.yz=mat2(cos(x),sin(x),-sin(x),cos(x))*p.yz;
+float y=mix(.45*sin(t*.35),t*.16,spin)+tilt.x,x=.16+tilt.y;p.xz=mat2(cos(y),sin(y),-sin(y),cos(y))*p.xz;p.yz=mat2(cos(x),sin(x),-sin(x),cos(x))*p.yz;
 float d=3.4/(3.4-p.z);gl_Position=vec4(at+p.xy*size*d,0.,1.);gl_PointSize=px*d*(1.+scan*.9)*(.7+s.z*.6);v=vec2(mix(a.w,b.w,m),.5+.3*p.z+scan*.6);}`;
 const FRAG = `precision mediump float;varying vec2 v;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;
 gl_FragColor=vec4(mix(vec3(.60,.80,1.),vec3(1.,.50,.2),v.x),1.)*clamp(v.y,.2,1.)*smoothstep(.5,.25,r);}`;
 
 export function lab(scene, gsap) {
-  const el = document.getElementById('lab'), cv = document.getElementById('field'), list = [...document.getElementById('offers').children];
-  const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+  const el = document.getElementById('lab'), list = [...document.getElementById('offers').children];
   let u = 0, active = -1;
   scene(el, list.length * .62, p => {
     const raw = p * (list.length - 1), i = Math.min(list.length - 2, Math.floor(raw)), f = Math.min(1, Math.max(0, (raw - i - .22) / .56));
     u = i + f; const n = Math.round(u);
     if (n !== active) { active = n; list.forEach((li, j) => li.classList.toggle('on', j === n)); }
   });
-  if (!gl) return;
+  cloud(document.getElementById('field'), el, gsap, SHAPES, { count: [6000, 11000], at: () => u, size: [2, 2.5],
+    place: (W, H, small) => small ? [Math.min(W * .36, H * .2), 0, .2] : [Math.min(W * .2, H * .36), .46, -.02] });
+}
 
-  const n = innerWidth < 760 ? 6000 : 11000, prog = gl.createProgram();
+export function orbit(gsap) {
+  const cv = document.getElementById('orbit');
+  cloud(cv, cv.parentElement, gsap, ORBITS, { count: [3200, 6500], at: () => 0, size: [1.5, 1.9], spin: 1,
+    place: (W, H, small) => small ? [W * .58, 0, .12] : [Math.min(W * .4, H * .72), 0, .02] });
+}
+
+function cloud(cv, el, gsap, makers, { count, at, size, place, spin = 0 }) {
+  const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return;
+  const n = count[innerWidth < 760 ? 0 : 1], prog = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); }
   gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return; }
   gl.useProgram(prog);
   const upload = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
-  const shapes = SHAPES.map(fn => { const d = new Float32Array(n * 4); for (let i = 0; i < n; i++) d.set(fn(), i * 4); return upload(d); });
+  const shapes = makers.map(fn => { const d = new Float32Array(n * 4); for (let i = 0; i < n; i++) d.set(fn(), i * 4); return upload(d); });
   const seeds = upload(Float32Array.from({ length: n * 3 }, R));
-  const loc = Object.fromEntries(['k', 't', 'px', 'at', 'size', 'tilt'].map(k => [k, gl.getUniformLocation(prog, k)]));
+  const loc = Object.fromEntries(['k', 't', 'px', 'at', 'size', 'tilt', 'spin'].map(k => [k, gl.getUniformLocation(prog, k)]));
   const bind = (name, buf, size) => { const l = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); };
-  bind('s', seeds, 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+  bind('s', seeds, 3); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(loc.spin, spin);
 
   const resize = () => {
-    const d = Math.min(devicePixelRatio, 2), W = cv.clientWidth, H = cv.clientHeight, small = W <= 760;
+    const d = Math.min(devicePixelRatio, 2), W = cv.clientWidth, H = cv.clientHeight, small = W <= 760; if (!W) return;
     cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height);
-    const r = small ? Math.min(W * .36, H * .2) : Math.min(W * .2, H * .36);
-    gl.uniform2f(loc.size, r / W * 2, r / H * 2); gl.uniform2f(loc.at, small ? 0 : .46, small ? .2 : -.02); gl.uniform1f(loc.px, (small ? 2 : 2.5) * d);
+    const [r, x, y] = place(W, H, small);
+    gl.uniform2f(loc.size, r / W * 2, r / H * 2); gl.uniform2f(loc.at, x, y); gl.uniform1f(loc.px, size[small ? 0 : 1] * d * Math.max(1, Math.min(W, H) / 800));
   };
   let near = false, tx = 0, ty = 0, x = 0, y = 0;
   new ResizeObserver(resize).observe(cv);
-  new IntersectionObserver(([e]) => { near = e.isIntersecting; }).observe(el);
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; }).observe(cv);
   el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tx = (e.clientX / innerWidth - .5) * .9; ty = (e.clientY / innerHeight - .5) * .5; } });
   gsap.ticker.add(t => {
-    if (!near) return;
+    if (!near || el.style.visibility === 'hidden') return;
     x += (tx - x) * .06; y += (ty - y) * .06;
-    const i = Math.min(SHAPES.length - 2, Math.floor(u));
-    bind('a', shapes[i], 4); bind('b', shapes[i + 1], 4);
+    const u = at(), i = Math.max(0, Math.min(shapes.length - 2, Math.floor(u)));
+    bind('a', shapes[i], 4); bind('b', shapes[Math.min(i + 1, shapes.length - 1)], 4);
     gl.uniform1f(loc.k, u - i); gl.uniform1f(loc.t, t); gl.uniform2f(loc.tilt, x, y);
     gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, n);
   });
