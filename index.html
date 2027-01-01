@@ -3,133 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prajwal Gupta, quality assurance and manufacturing</title>
-<meta name="claude:search" content="Personal portfolio website of Prajwal Gupta, a quality assurance and manufacturing professional. Scroll to fly into a 3D ring of illustrated cards and walk past each skill with the character, then read projects, experience, skills and education. Cobalt blue, white and yellow.">
-<meta name="description" content="Prajwal Gupta is a quality assurance and manufacturing professional with 7+ years in medical devices: inspection, RCA and CAPA, SOPs, 3D-printed prosthetics, Kaizen, dashboards and automation.">
-<meta name="theme-color" content="#2340e0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ffd21f' stroke='%232340e0' stroke-width='8'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<title>Prajwal Gupta, quality, software and music</title>
+<meta name="claude:search" content="Personal portfolio website of Prajwal Gupta: quality assurance work at Instalimb and Hollister in depth, songs and video from Loop Man Studio, and AI and software builds for hire. 3D project carousel, playable loop editor, particle scenes, skill balls, career dial and a contact form that opens WhatsApp. Navy, sky blue and orange.">
+<meta name="description" content="Prajwal Gupta works in quality assurance for 3D-printed prosthetics, builds software and AI tools, and makes music and video as Loop Man Studio.">
+<meta name="theme-color" content="#0a1033">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff7a2f' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#projects">Skip the 3D tour</a>
+<a class="skip" href="#work">Skip to work</a>
 
 <header>
-  <a class="name" href="#top">Prajwal Gupta</a>
+  <a class="name" href="#top">Prajwal</a>
   <nav aria-label="Main">
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a class="solid" href="#contact">Contact</a>
+    <a class="wide" href="#work">Projects</a>
+    <a href="#company">Company</a>
+    <a href="#studio">Studio</a>
+    <a href="#lab">AI</a>
+    <a class="wide" href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main id="top">
-  <section class="tour" id="tour" aria-label="What I do">
+  <!-- Opening: portrait, then a sky panel that closes into an arch and opens again -->
+  <section class="open" id="open">
     <div class="stage">
-      <canvas id="scene" aria-hidden="true"></canvas>
-
-      <div class="intro" id="intro">
-        <h1>Prajwal Gupta</h1>
-        <p>I make sure things are made right.</p>
-        <p class="hint">Scroll to step inside</p>
+      <div class="hero">
+        <div class="strip" id="strip" aria-hidden="true"></div>
+        <img class="portrait" src="assets/portrait.webp" alt="Prajwal Gupta in glasses and a dark jacket" width="578" height="1400" fetchpriority="high">
+        <div class="headline">
+          <h1>Quality engineer.<br>Loop maker.</h1>
+          <a class="button" href="#work">See the work</a>
+        </div>
+        <p class="aside">I am Prajwal Gupta. By day I make sure 3D-printed prosthetics are right. The rest of the time I build software and AI tools, and make music and video as Loop Man Studio.</p>
       </div>
 
-      <!-- One item per card in the ring. Keep the order the same as ART in scene.js. -->
-      <ol class="captions" id="captions">
-        <li><h2>Incoming inspection</h2><p>IQC, AQL sampling, and dimensional and visual checks that stop out-of-spec material before it reaches production.</p></li>
-        <li><h2>Root cause and CAPA</h2><p>I trace product, supplier and process issues to their cause, then follow the corrective action until it closes.</p></li>
-        <li><h2>SOPs and work instructions</h2><p>Checklists, procedures and quality records that technicians can follow on the floor.</p></li>
-        <li><h2>3D-printed prosthetics</h2><p>I have printed, finished, assembled and repaired prosthetic legs. Now I assure their quality.</p></li>
-        <li><h2>Kaizen, 5S and Poka-Yoke</h2><p>Jigs, error-proofing and quicker changeovers that remove the mistake instead of catching it later.</p></li>
-        <li><h2>KPI dashboards</h2><p>Inspections, material acceptance and non-conformances, tracked in Excel, Google Sheets and Power BI.</p></li>
-        <li><h2>Workflow automation</h2><p>An update posted in Slack gets checked, routed and logged in a sheet, with no manual follow-up.</p></li>
-        <li><h2>Music</h2><p>Away from the factory floor, I make music.</p></li>
-      </ol>
+      <div class="facts">
+        <p><strong>7+</strong>years in medical device manufacturing</p>
+        <p><strong>120</strong>associates supervised, approximately, at Hollister</p>
+        <p><strong>20 min</strong>reported saving on each prosthetic socket, from one jig</p>
+        <p><strong>4</strong>crafts: quality, software, music and video</p>
+      </div>
+
+      <div class="sky">
+        <div class="arch-text">
+          <h2>Checked twice, then shipped</h2>
+          <p>The same habit, whether it is a prosthetic leg, a loop or a cut.</p>
+        </div>
+        <div class="about">
+          <div class="arch"><img src="assets/portrait.webp" alt="" width="578" height="1400"></div>
+          <div>
+            <h2>I build systems that stop mistakes before they reach a person.</h2>
+            <p>I am Assistant Manager for Quality Assurance at Instalimb India. I started on the production floor, so the checklists, SOPs and dashboards I make are ones a technician will actually use.</p>
+            <p>I am based in New Delhi and Gurugram.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="projects" id="projects">
+  <!-- One item per card. data-art is the drawing's position in art.js. -->
+  <section class="work" id="work">
+    <div class="stage">
+      <h2>Work on the factory floor</h2>
+      <ol class="deck" id="deck">
+        <li data-art="4"><div class="text"><h3>Alignment jig</h3><p>A Kaizen project for prosthetic assembly. Reported to cut about 20 minutes per socket, with better alignment.</p></div></li>
+        <li data-art="3"><div class="text"><h3>Prosthetic strength checks</h3><p>Daily inspection checklists and post-print strength testing, to reduce defects found at delivery.</p></div></li>
+        <li data-art="0"><div class="text"><h3>Incoming inspection</h3><p>AQL sampling and filament checkpoints that catch out-of-spec material before production.</p></div></li>
+        <li data-art="2"><div class="text"><h3>Filament storage SOP</h3><p>Handling and storage steps for printing filament, with incubation monitored at 52–53°C.</p></div></li>
+        <li data-art="1"><div class="text"><h3>Cutter breakage</h3><p>Traced a recurring breakage at Hollister, then supported Poka-Yoke and tool-design fixes.</p></div></li>
+        <li data-art="5"><div class="text"><h3>Quality dashboards</h3><p>Inspections, acceptance and non-conformances, tracked in Excel, Google Sheets and Power BI.</p></div></li>
+        <li data-art="6"><div class="text"><h3>Workflow automation</h3><p>An update in Slack gets checked, routed and logged in a sheet, with no manual follow-up.</p></div></li>
+      </ol>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    </div>
+  </section>
+
+  <!-- The full CV, one block per company -->
+  <section class="company" id="company">
+    <i class="dome" aria-hidden="true"></i>
     <div class="wrap">
-      <h2>Selected projects</h2>
-      <article class="lead">
-        <p class="figure">20 min</p>
-        <div>
-          <h3>Saved on each socket</h3>
-          <p>I introduced an alignment jig for prosthetic assembly. It was reported to cut assembly time by about 20 minutes per socket, and it improved alignment quality.</p>
+      <h2>Two companies, in full</h2>
+      <article class="firm">
+        <div class="who">
+          <h3>Instalimb India</h3>
+          <p>3D-printed prosthetics. Haryana, India.</p>
+          <ol>
+            <li><b>Assistant Manager, Quality Assurance</b>Current role</li>
+            <li><b>Senior Production Technician</b>May 2023 to May 2024</li>
+          </ol>
+        </div>
+        <div class="what">
+          <h4>Projects</h4>
+          <ol class="projects">
+            <li><h5>Alignment jig for socket assembly</h5><dl><div><dt>Problem</dt><dd>Socket assembly took longer than it needed to, and alignment affected quality.</dd></div><div><dt>What I did</dt><dd>Introduced an alignment jig as a Kaizen improvement on the assembly line.</dd></div><div><dt>Outcome</dt><dd>Reported to save about 20 minutes per socket, with better alignment quality.</dd></div></dl></li>
+            <li><h5>Inspection and strength testing</h5><dl><div><dt>Problem</dt><dd>Some defects were only being found at the delivery stage.</dd></div><div><dt>What I did</dt><dd>Introduced daily inspection checklists and strength testing after printing.</dd></div><div><dt>Outcome</dt><dd>Checks now happen earlier, working toward fewer defects at delivery.</dd></div></dl></li>
+            <li><h5>Incoming filament inspection</h5><dl><div><dt>Problem</dt><dd>Out-of-specification filament could reach the printers.</dd></div><div><dt>What I did</dt><dd>Designed inspection checkpoints for incoming filament.</dd></div><div><dt>Outcome</dt><dd>Unsuitable material is identified before production starts.</dd></div></dl></li>
+            <li><h5>Filament storage SOP</h5><dl><div><dt>Problem</dt><dd>Filament handling and storage needed one set procedure.</dd></div><div><dt>What I did</dt><dd>Wrote the handling and storage procedures, with incubation monitored at 52–53°C where it applies.</dd></div><div><dt>Outcome</dt><dd>One documented procedure for handling, storage and inspection.</dd></div></dl></li>
+          </ol>
+          <h4>As Assistant Manager, Quality Assurance</h4>
+          <div class="duties">
+            <div><h5>Inspection</h5><ul><li>Incoming material inspection</li><li>Production quality assurance</li><li>Product inspection</li></ul></div>
+            <div><h5>Documentation</h5><ul><li>Inspection checklists</li><li>SOPs and work instructions</li><li>Standardised quality records</li></ul></div>
+            <div><h5>Tracking</h5><ul><li>Inspection KPIs and pending inspections</li><li>Material acceptance</li><li>Non-conformances, on digital dashboards</li></ul></div>
+            <div><h5>Problem solving</h5><ul><li>Root cause analysis</li><li>Corrective and preventive actions</li><li>Product, supplier and process issues</li></ul></div>
+            <div><h5>Materials</h5><ul><li>Traceability and batch identification</li><li>FIFO controls</li><li>Filament storage and inspection</li></ul></div>
+            <div><h5>People</h5><ul><li>Work with production, engineering, procurement and logistics</li><li>Train technicians on inspection and defect identification</li></ul></div>
+          </div>
+          <h4>As Senior Production Technician</h4>
+          <div class="duties">
+            <div><h5>Making</h5><ul><li>Prosthetic legs, with 3D printing and conventional methods</li><li>Finishing, polishing, assembly and painting</li></ul></div>
+            <div><h5>Machines</h5><ul><li>Operated 3D printers</li><li>Supported printer maintenance and repair</li></ul></div>
+            <div><h5>Checking</h5><ul><li>Inspected products for quality and fitment</li><li>Checked inventory and coordinated replenishment</li></ul></div>
+          </div>
         </div>
       </article>
-      <div class="rows">
-        <article><h3>Prosthetic quality inspection</h3><p>Introduced daily inspection checklists and post-print strength testing, to reduce defects found at delivery.</p></article>
-        <article><h3>Filament storage SOP</h3><p>Wrote the handling and storage procedure for printing filament, with incubation monitored at 52–53°C.</p></article>
-        <article><h3>Incoming material checks</h3><p>Designed the inspection checkpoints that identify out-of-specification filament before production.</p></article>
-        <article><h3>Cutter breakage and changeover</h3><p>At Hollister, investigated recurring cutter breakage and supported Poka-Yoke and tool-design improvements.</p></article>
+      <article class="firm">
+        <div class="who">
+          <h3>Hollister Medical India</h3>
+          <p>Medical device manufacturing. Bawal, Haryana.</p>
+          <ol><li><b>Production Supervisor</b>April 2019 to May 2022</li></ol>
+        </div>
+        <div class="what">
+          <h4>Projects</h4>
+          <ol class="projects">
+            <li><h5>Cutter breakage and quick changeover</h5><dl><div><dt>Problem</dt><dd>Cutters kept breaking on the line.</dd></div><div><dt>What I did</dt><dd>Investigated the recurring breakage, then supported Poka-Yoke and tool-design improvements.</dd></div><div><dt>Outcome</dt><dd>Contributed to cost reduction and quicker changeovers.</dd></div></dl></li>
+          </ol>
+          <h4>As Production Supervisor</h4>
+          <div class="duties">
+            <div><h5>Team</h5><ul><li>Supervised about 120 production associates</li><li>Manpower allocation and daily workflow</li></ul></div>
+            <div><h5>Production</h5><ul><li>Product quality and production schedules</li><li>Equipment performance and material usage</li></ul></div>
+            <div><h5>Improvement</h5><ul><li>Kaizen and Poka-Yoke improvements</li><li>Cost reduction and changeover optimisation</li></ul></div>
+          </div>
+        </div>
+      </article>
+      <div class="school">
+        <div><h4>Education</h4><ul><li><b>B.Tech, 82%</b>J.S. University, Shikohabad, 2024</li><li><b>Diploma, 74%</b>Prasad Polytechnic, Jaunpur, 2019</li><li><b>High School, 71%</b>Vanshadevi Inter College, Jaunpur, 2015</li></ul></div>
+        <div><h4>Languages</h4><ul><li><b>Hindi</b>Advanced</li><li><b>English</b>Advanced</li></ul></div>
+        <div><h4>Looking for</h4><ul><li><b>Quality Assurance Manager or Engineer</b></li><li><b>Quality Engineer</b></li><li><b>Supplier Quality Engineer</b></li></ul></div>
       </div>
     </div>
   </section>
 
-  <section class="experience" id="experience">
+  <section class="studio" id="studio">
     <div class="wrap">
-      <h2>7+ years on the factory floor</h2>
-      <ol class="jobs">
-        <li>
-          <p class="when">Now</p>
-          <div>
-            <h3>Assistant Manager, Quality Assurance</h3>
-            <p class="where">Instalimb India, Haryana</p>
-            <p>I manage incoming inspection, production quality and documentation for 3D-printed prosthetics. I also run root cause analysis, look after traceability and FIFO, and train technicians to identify defects.</p>
-          </div>
-        </li>
-        <li>
-          <p class="when">2023–2024</p>
-          <div>
-            <h3>Senior Production Technician</h3>
-            <p class="where">Instalimb India, Haryana</p>
-            <p>Made prosthetic legs with 3D printing and conventional methods, kept the printers running, and inspected each product for quality and fit.</p>
-          </div>
-        </li>
-        <li>
-          <p class="when">2019–2022</p>
-          <div>
-            <h3>Production Supervisor</h3>
-            <p class="where">Hollister Medical India, Bawal</p>
-            <p>Supervised daily production and about 120 associates. Put Kaizen and Poka-Yoke improvements in place, and supported cost reduction.</p>
-          </div>
-        </li>
-      </ol>
+      <div class="title">
+        <h2>Loop Man Studio</h2>
+        <p>My studio for music and video editing. This is a small working session: press play, mute a track, and tap the video clips to change the cut.</p>
+      </div>
+      <div class="editor">
+        <div class="monitor">
+          <canvas id="monitor" width="1280" height="720" role="img" aria-label="Video preview that moves with the music"></canvas>
+          <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Play</span></button>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="tracks" id="tracks"></div>
+          <i class="playhead" id="playhead" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="songs">
+        <div class="songs-top"><h3>Songs on the channel</h3><p>Hindi, Punjabi, Haryanvi and Bhojpuri. Tap a cover to watch it on YouTube.</p></div>
+        <ul class="rail" tabindex="0" aria-label="Songs">
+          <li><a href="https://www.youtube.com/watch?v=B0i_UUKiHdw" target="_blank" rel="noopener"><span class="sleeve" style="background:#0a1033;color:#fff"><svg viewBox="0 0 200 200" aria-hidden="true"><rect x="14" y="160" width="22" height="50" fill="#a5d0ff"/><rect x="44" y="142" width="22" height="68" fill="#a5d0ff"/><rect x="74" y="124" width="22" height="86" fill="#a5d0ff"/><rect x="104" y="100" width="22" height="110" fill="#a5d0ff"/><rect x="134" y="72" width="22" height="138" fill="#a5d0ff"/><rect x="164" y="38" width="22" height="172" fill="#ff7a2f"/></svg><b>LEVEL UP</b></span><i class="disc" aria-hidden="true"></i><span class="kind">Punjabi rap, Rajan Kohli x Prajwal</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=v2nAXYdMCMI" target="_blank" rel="noopener"><span class="sleeve" style="background:#2d5bff;color:#fff"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="146" cy="128" r="44" fill="#fff"/><circle cx="128" cy="116" r="40" fill="#2d5bff"/><circle cx="30" cy="110" r="3" fill="#a5d0ff"/><circle cx="62" cy="150" r="3" fill="#a5d0ff"/><circle cx="40" cy="178" r="3" fill="#a5d0ff"/><circle cx="90" cy="106" r="3" fill="#a5d0ff"/><circle cx="96" cy="182" r="3" fill="#a5d0ff"/><circle cx="184" cy="92" r="3" fill="#a5d0ff"/></svg><b>Thandi Thandi Raat</b></span><i class="disc" aria-hidden="true"></i><span class="kind">Hindi, official video</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Pp7sEPFXC38" target="_blank" rel="noopener"><span class="sleeve" style="background:#ffd9c0;color:#0a1033"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M172 200L204 200" stroke="#0a1033" stroke-width="9"/><path d="M170 181L214 169" stroke="#0a1033" stroke-width="9"/><path d="M162 164L190 148" stroke="#0a1033" stroke-width="9"/><path d="M151 149L183 117" stroke="#0a1033" stroke-width="9"/><path d="M136 138L152 110" stroke="#0a1033" stroke-width="9"/><path d="M119 130L131 86" stroke="#0a1033" stroke-width="9"/><path d="M100 128L100 96" stroke="#0a1033" stroke-width="9"/><path d="M81 130L69 86" stroke="#0a1033" stroke-width="9"/><path d="M64 138L48 110" stroke="#0a1033" stroke-width="9"/><path d="M49 149L17 117" stroke="#0a1033" stroke-width="9"/><path d="M38 164L10 148" stroke="#0a1033" stroke-width="9"/><path d="M30 181L-14 169" stroke="#0a1033" stroke-width="9"/><path d="M28 200L-4 200" stroke="#0a1033" stroke-width="9"/><circle cx="100" cy="200" r="60" fill="#0a1033"/><circle cx="100" cy="200" r="38" fill="#fff"/></svg><b>Mahadev Tandav</b></span><i class="disc" aria-hidden="true"></i><span class="kind">Devotional</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=qXus2thlWhY" target="_blank" rel="noopener"><span class="sleeve" style="background:#a5d0ff;color:#0a1033"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M-10 112q15 -22 30 0t30 0q15 -22 30 0t30 0q15 -22 30 0t30 0q15 -22 30 0t30 0" fill="none" stroke="#2d5bff" stroke-width="11"/><path d="M-10 136q15 -22 30 0t30 0q15 -22 30 0t30 0q15 -22 30 0t30 0q15 -22 30 0t30 0" fill="none" stroke="#fff" stroke-width="11"/><path d="M-10 160q15 -22 30 0t30 0q15 -22 30 0t30 0q15 -22 30 0t30 0q15 -22 30 0t30 0" fill="none" stroke="#0a1033" stroke-width="11"/><path d="M-10 184q15 -22 30 0t30 0q15 -22 30 0t30 0q15 -22 30 0t30 0q15 -22 30 0t30 0" fill="none" stroke="#ff7a2f" stroke-width="11"/></svg><b>Lehriya Loota Ae Raja</b></span><i class="disc" aria-hidden="true"></i><span class="kind">Bhojpuri</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=NKET4ymZqqg" target="_blank" rel="noopener"><span class="sleeve" style="background:#fff;color:#0a1033"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M-4 205L18 140L40 205Z" fill="#a5d0ff"/><path d="M38 205L60 112L82 205Z" fill="#2d5bff"/><path d="M80 205L102 86L124 205Z" fill="#0a1033"/><path d="M122 205L144 116L166 205Z" fill="#ff7a2f"/><path d="M164 205L186 136L208 205Z" fill="#a5d0ff"/></svg><b>Yaar Badmash</b></span><i class="disc" aria-hidden="true"></i><span class="kind">Haryanvi</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=gCYw-jsbLNo" target="_blank" rel="noopener"><span class="sleeve" style="background:#0a1033;color:#fff"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 205V144Q30 112 100 86Q170 112 170 144V205Z" fill="#2d5bff"/><path d="M50 205V160Q50 128 100 102Q150 128 150 160V205Z" fill="#a5d0ff"/><path d="M70 205V178Q70 146 100 120Q130 146 130 178V205Z" fill="#ff7a2f"/></svg><b>Tu Hi Meri Taqdeer</b></span><i class="disc" aria-hidden="true"></i><span class="kind">Hindi qawwali</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=0RqGZglIT8s" target="_blank" rel="noopener"><span class="sleeve" style="background:#a5d0ff;color:#0a1033"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="160" r="62" fill="#fff"/><path d="M0 176H200V205H0Z" fill="#2d5bff"/><path d="M54 184H146" stroke="#fff" stroke-width="4"/><path d="M70 192H130" stroke="#fff" stroke-width="4"/></svg><b>Tu Chand Vargi</b></span><i class="disc" aria-hidden="true"></i><span class="kind">Punjabi, romantic</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=XlGRrNCqWyI" target="_blank" rel="noopener"><span class="sleeve" style="background:#2d5bff;color:#fff"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 88A52 52 0 1 0 152 140" fill="none" stroke="#fff" stroke-width="18"/><circle cx="146" cy="94" r="10" fill="#ff7a2f"/></svg><b>Tere Bin Adhura</b></span><i class="disc" aria-hidden="true"></i><span class="kind">Hindi, official video</span></a></li>
+        </ul>
+        <a class="button dark" href="https://www.youtube.com/@loopmanstudio" target="_blank" rel="noopener">Open Loop Man Studio on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Particles in lab.js take one shape per offer, in this order. -->
+  <section class="lab" id="lab">
+    <i class="dome" aria-hidden="true"></i>
+    <div class="stage">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="lab-text">
+        <h2>Software and AI, built for you</h2>
+        <ol id="offers">
+          <li><h3>Inspection apps</h3><p>Checklists on a phone, with photos, pass or fail and batch numbers. Every check leaves a record you can find later.</p></li>
+          <li><h3>Live dashboards</h3><p>Pending work, acceptance and problems on one screen, fed from the sheets your team already fills in.</p></li>
+          <li><h3>Workflow automation</h3><p>Slack, forms and sheets connected, so an update is checked, routed and logged without anyone chasing it.</p></li>
+          <li><h3>AI assistants</h3><p>Tools that read reports, sort photos and write the first draft. A person still makes the final call.</p></li>
+          <li><h3>Websites and software</h3><p>A site like this one, or a tool made for the way your business runs.</p></li>
+          <li><h3>Songs and video</h3><p>Original music, edits cut to the beat, titles and reels from Loop Man Studio.</p></li>
+        </ol>
+        <a class="button" href="#contact">Ask for a build</a>
+      </div>
     </div>
   </section>
 
   <section class="skills" id="skills">
     <div class="wrap">
-      <h2>Everything I work with</h2>
-      <dl>
-        <div><dt>Quality</dt><dd>Quality assurance and control, IQC, AQL inspection, dimensional and visual inspection, supplier quality, non-conformance management, internal audits</dd></div>
-        <div><dt>Problem solving</dt><dd>RCA, CAPA, Kaizen, 5S, Poka-Yoke, Six Sigma thinking</dd></div>
-        <div><dt>Production</dt><dd>3D printing, prosthetic manufacturing, production supervision, material traceability, FIFO</dd></div>
-        <div><dt>Documents and data</dt><dd>SOPs, work instructions, quality records, KPI reporting, Power BI dashboards</dd></div>
-        <div><dt>Tools</dt><dd>Excel, Google Sheets, Slack workflows, Zoho, SAP (basic), QMUS</dd></div>
-        <div><dt>Languages</dt><dd>Hindi, English</dd></div>
-        <div><dt>Education</dt><dd>B.Tech, J.S. University, Shikohabad, 2024 (82%)<br>Diploma, Prasad Polytechnic, Jaunpur, 2019 (74%)</dd></div>
-      </dl>
+      <h2>What I work with</h2>
+      <p class="key"><span class="q">Quality</span><span class="t">Production and tools</span><span class="s">Studio</span></p>
+    </div>
+    <ul class="balls" id="balls">
+      <li class="q">Quality assurance</li><li class="q">RCA</li><li class="q">CAPA</li><li class="q">IQC</li><li class="q">AQL inspection</li><li class="q">SOPs</li><li class="q">Supplier quality</li><li class="q">Internal audits</li><li class="q">Non-conformance</li>
+      <li class="t">Kaizen</li><li class="t">5S</li><li class="t">Poka-Yoke</li><li class="t">3D printing</li><li class="t">Prosthetics</li><li class="t">FIFO</li><li class="t">Traceability</li><li class="t">Excel</li><li class="t">Google Sheets</li><li class="t">Power BI</li><li class="t">Slack</li><li class="t">Zoho</li><li class="t">SAP basics</li><li class="t">QMUS</li>
+      <li class="s">Music</li><li class="s">Video editing</li><li class="s">Loops</li>
+    </ul>
+  </section>
+
+  <section class="journey" id="journey">
+    <i class="dome" aria-hidden="true"></i>
+    <div class="stage">
+      <div class="dial" aria-hidden="true"><svg id="dial" viewBox="0 0 400 400"></svg><b id="year">2019</b></div>
+      <div class="stops">
+        <h2>Education and experience</h2>
+        <ol id="stops">
+          <li data-year="2019"><h3><span>2019: </span>Diploma and first role</h3><p>Diploma from Prasad Polytechnic, Jaunpur. Joined Hollister Medical India as Production Supervisor, leading about 120 associates until 2022.</p></li>
+          <li data-year="2023"><h3><span>2023: </span>Senior Production Technician</h3><p>Instalimb India. Made prosthetic legs with 3D printing and conventional methods, and kept the printers running.</p></li>
+          <li data-year="2024"><h3><span>2024: </span>B.Tech</h3><p>Completed at J.S. University, Shikohabad, with 82%.</p></li>
+          <li data-year="Now"><h3><span>Now: </span>Assistant Manager, Quality Assurance</h3><p>Instalimb India. I run incoming inspection, production quality, CAPA and documentation, and train technicians.</p></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section class="contact" id="contact">
+    <i class="dome" aria-hidden="true"></i>
     <div class="wrap">
-      <div>
-        <h2>Need someone who cares about quality?</h2>
-        <p>I am based in New Delhi and Gurugram, and open to roles in quality assurance, quality engineering and supplier quality.</p>
-        <ul class="links">
-          <!-- Add more profiles by copying this line. -->
-          <li><a href="https://github.com/prajwalgupta89-coder" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
-      </div>
-      <img src="assets/three.webp" alt="Prajwal Gupta, standing, in a dark jacket and glasses" width="320" height="760" loading="lazy">
+      <h2>What should I build for you?</h2>
+      <p>Pick what you need and add a line about it. I am also open to roles in quality assurance, quality engineering and supplier quality.</p>
+      <!-- Shown by contact.js once a number or an email is set there -->
+      <form class="ask" id="ask" hidden>
+        <fieldset><legend>I need</legend>
+          <label><input type="checkbox" value="an inspection app"><span>Inspection app</span></label>
+          <label><input type="checkbox" value="a dashboard"><span>Dashboard</span></label>
+          <label><input type="checkbox" value="workflow automation"><span>Automation</span></label>
+          <label><input type="checkbox" value="an AI assistant"><span>AI assistant</span></label>
+          <label><input type="checkbox" value="a website or software"><span>Website or software</span></label>
+          <label><input type="checkbox" value="a song"><span>Song</span></label>
+          <label><input type="checkbox" value="a video edit"><span>Video edit</span></label>
+          <label><input type="checkbox" value="to talk about a quality role"><span>Quality role</span></label>
+        </fieldset>
+        <label class="more" for="more">Tell me more</label>
+        <textarea id="more" rows="3" placeholder="What it is for, and when you need it"></textarea>
+        <div class="send" id="send"></div>
+      </form>
+      <ul class="links" id="links">
+        <li><a href="https://www.youtube.com/@loopmanstudio" target="_blank" rel="noopener"><b>YouTube</b>@loopmanstudio</a></li>
+        <li><a href="https://github.com/prajwalgupta89-coder" target="_blank" rel="noopener"><b>GitHub</b>prajwalgupta89-coder</a></li>
+      </ul>
     </div>
   </section>
 </main>
 
-<script type="module" src="scene.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="studio.js"></script>
+<script type="module" src="contact.js"></script>
 </body>
 </html>
