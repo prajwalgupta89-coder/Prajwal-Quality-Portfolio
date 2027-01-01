@@ -1,0 +1,90 @@
+@font-face { font-family: Archivo; src: url(assets/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+:root { --blue: #2340e0; --deep: #14269b; --yellow: #ffd21f; --ink: #0d1440; --white: #fff; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
+html { scroll-padding-top: 72px; }
+body { font: 400 17px/1.55 Archivo, Arial, sans-serif; color: var(--ink); background: var(--white); overflow-x: clip; }
+a { color: inherit; }
+ol, ul { list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+h2 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; font-weight: 750; font-stretch: 112%; letter-spacing: -.02em; }
+h3 { font-size: 1.3rem; line-height: 1.25; font-weight: 700; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+.skip { position: fixed; z-index: 20; left: 16px; top: -80px; background: var(--yellow); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+
+header { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; background: rgb(35 64 224 / .96); color: var(--white); }
+.name { font-weight: 750; font-stretch: 112%; text-decoration: none; white-space: nowrap; line-height: 44px; }
+nav { display: flex; gap: 4px; }
+nav a { line-height: 44px; padding-inline: 14px; text-decoration: none; font-weight: 550; }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+nav .solid { background: var(--yellow); color: var(--ink); border-radius: 22px; padding-inline: 20px; }
+
+/* 3D tour. scene.js sets the height and drives it from the scroll position. */
+.tour { background: var(--blue); color: var(--white); position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.intro h1 { font-size: clamp(1.9rem, min(4.2vw, 6.2vh), 4rem); line-height: 1; font-weight: 800; font-stretch: 118%; letter-spacing: -.03em; }
+.intro p { font-size: clamp(1rem, 1.5vw, 1.3rem); margin-top: .7em; }
+.intro .hint { margin-top: 2em; font-size: 1rem; font-weight: 650; color: var(--yellow); }
+.captions li { position: absolute; left: 41vw; top: 71%; width: min(540px, 54vw); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.captions li.on { opacity: 1; visibility: visible; }
+.captions h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); }
+.captions p { margin-top: .5em; font-size: 1.1rem; max-width: 46ch; }
+
+@media (max-aspect-ratio: 1/1) {
+  .captions { position: absolute; inset: auto 0 0; height: 33%; background: var(--blue); opacity: var(--inside, 0); }
+  .captions li { left: 20px; right: 20px; top: 20px; width: auto; }
+  .captions p { font-size: 1.05rem; }
+}
+@media (max-width: 640px) {
+  nav a:not(.solid) { display: none; }
+}
+
+/* Used when WebGL is missing or the visitor asked for reduced motion. */
+.flat .stage { position: static; height: auto; padding: 120px 20px 72px; overflow: visible; }
+.flat #scene, .flat .hint { display: none; }
+.flat .intro { position: static; margin-bottom: 64px; }
+.flat .captions { position: static; height: auto; opacity: 1; background: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 28px; max-width: 1160px; margin-inline: auto; }
+.flat .captions li { position: static; width: auto; opacity: 1; visibility: visible; }
+.flat .captions canvas { width: 100%; height: auto; display: block; margin-bottom: 16px; }
+.flat .captions h2 { font-size: 1.5rem; }
+
+section:not(.tour) { padding-block: clamp(72px, 11vw, 136px); }
+
+.lead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 48px; align-items: end; margin-block: 40px 72px; }
+.figure { font-size: clamp(5rem, 17vw, 13.5rem); line-height: .8; font-weight: 850; font-stretch: 78%; letter-spacing: -.045em; color: var(--blue); white-space: nowrap; }
+.lead p:not(.figure) { margin-top: 8px; max-width: 44ch; }
+.rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+.rows p { margin-top: 6px; max-width: 48ch; }
+
+.experience { background: var(--yellow); }
+.jobs { margin-top: 48px; display: grid; gap: 48px; }
+.jobs li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 8px 32px; }
+.when { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1; font-weight: 800; font-stretch: 78%; letter-spacing: -.02em; }
+.where { font-weight: 600; margin-block: 2px 10px; }
+.jobs li div p:last-child { max-width: 60ch; }
+
+.skills dl { margin-top: 48px; display: grid; gap: 30px; }
+.skills dl div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 32px; }
+.skills dt { font-weight: 700; font-size: 1.3rem; line-height: 1.35; }
+.skills dd { font-size: 1.15rem; max-width: 56ch; }
+
+section.contact { background: var(--blue); color: var(--white); padding-bottom: 0; overflow: hidden; }
+.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+.contact p { margin-top: 20px; font-size: 1.15rem; max-width: 46ch; }
+.contact img { height: min(620px, 78vh); width: auto; align-self: end; margin-bottom: -90px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 32px 72px; }
+.links a { display: block; line-height: 52px; padding-inline: 28px; border-radius: 26px; background: var(--yellow); color: var(--ink); font-weight: 700; text-decoration: none; }
+.links a:hover { background: var(--white); }
+
+@media (max-width: 720px) {
+  .lead, .rows, .jobs li, .skills dl div { grid-template-columns: minmax(0, 1fr); }
+  .contact .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .links { margin-bottom: 40px; }
+  .contact img { height: 440px; justify-self: center; }
+}

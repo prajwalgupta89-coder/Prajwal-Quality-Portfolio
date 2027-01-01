@@ -1,58 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prajwal Gupta — Quality Engineer, workflow automation specialist, and music creator.">
-  <title>Prajwal Gupta | Quality, Automation & Music</title>
-  <style>
-    :root { --bg:#070d1b; --panel:#101a2d; --panel-2:#0b1425; --line:#25334c; --text:#eef4ff; --muted:#9fb0cc; --cyan:#38bdf8; --cyan-soft:#7dd3fc; --violet:#8b5cf6; --green:#25d366; }
-    * { box-sizing:border-box; margin:0; padding:0; scroll-behavior:smooth; }
-    body { font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; }
-    a { color:inherit; text-decoration:none; }
-    .container { width:min(90%,1120px); margin:auto; }
-    nav { position:sticky; top:0; z-index:100; background:rgba(7,13,27,.82); border-bottom:1px solid rgba(159,176,204,.15); backdrop-filter:blur(14px); }
-    .nav-content { height:72px; display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-size:23px; font-weight:800; letter-spacing:-.6px; }.logo span{color:var(--cyan)}
-    .nav-links { display:flex; gap:24px; list-style:none; }.nav-links a{color:#c9d6eb;font-size:14px}.nav-links a:hover{color:var(--cyan)}
-    section { padding:96px 0; position:relative; }
-    .hero { min-height:calc(100vh - 72px); display:flex; align-items:center; overflow:hidden; background:radial-gradient(circle at 80% 25%,rgba(56,189,248,.16),transparent 28%),radial-gradient(circle at 15% 80%,rgba(139,92,246,.12),transparent 30%); }
-    .hero::before { content:""; position:absolute; inset:0; opacity:.16; background-image:linear-gradient(rgba(125,211,252,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.18) 1px,transparent 1px); background-size:44px 44px; mask-image:linear-gradient(to bottom,black,transparent); pointer-events:none; }
-    .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:52px; align-items:center; position:relative; z-index:1; }
-    .tag { display:inline-block; border:1px solid #30415e; color:var(--cyan-soft); border-radius:999px; padding:7px 14px; font-size:12px; letter-spacing:.3px; margin-bottom:22px; }
-    h1 { font-size:clamp(46px,6vw,76px); line-height:1.03; letter-spacing:-2.8px; margin-bottom:22px; } h1 span{color:var(--cyan)}
-    .hero-copy { color:var(--muted); font-size:18px; max-width:610px; margin-bottom:30px; }
-    .buttons { display:flex; gap:14px; flex-wrap:wrap; }.btn { display:inline-flex; align-items:center; justify-content:center; border-radius:9px; padding:13px 21px; font-weight:700; transition:.25s; }.btn-primary{background:var(--cyan);color:#04111c}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(56,189,248,.24)}.btn-secondary{border:1px solid #34445f;color:#e5edf9}.btn-secondary:hover{border-color:var(--cyan);color:var(--cyan)}
-    .visual { min-height:480px; display:grid; place-items:center; position:relative; perspective:1000px; }
-    .orbit { position:absolute; border:1px solid rgba(125,211,252,.26); border-radius:50%; transform:rotateX(66deg) rotateZ(-20deg); animation:orbit 10s linear infinite; }.orbit.one{width:350px;height:160px}.orbit.two{width:275px;height:280px;transform:rotateY(65deg) rotateZ(20deg);animation-duration:13s}.orbit.three{width:410px;height:410px;opacity:.4;animation-duration:18s;animation-direction:reverse}
-    .cube-wrap { width:178px; height:178px; transform-style:preserve-3d; animation:spin 12s linear infinite; position:relative; }
-    .cube { width:178px; height:178px; position:absolute; transform-style:preserve-3d; }.face { position:absolute; width:178px; height:178px; display:grid; place-items:center; background:linear-gradient(135deg,rgba(56,189,248,.42),rgba(36,54,112,.72)); border:1px solid rgba(125,211,252,.9); box-shadow:inset 0 0 38px rgba(56,189,248,.18),0 0 35px rgba(56,189,248,.17); color:#e9f9ff; font-size:32px; font-weight:800; letter-spacing:1px; backdrop-filter:blur(3px); }.front{transform:translateZ(89px)}.back{transform:rotateY(180deg) translateZ(89px)}.right{transform:rotateY(90deg) translateZ(89px)}.left{transform:rotateY(-90deg) translateZ(89px)}.top{transform:rotateX(90deg) translateZ(89px)}.bottom{transform:rotateX(-90deg) translateZ(89px)}
-    .float-card { position:absolute; padding:11px 14px; border:1px solid rgba(125,211,252,.25); background:rgba(12,23,42,.8); border-radius:10px; backdrop-filter:blur(10px); color:var(--cyan-soft); font-size:13px; box-shadow:0 10px 30px rgba(0,0,0,.2); animation:float 4s ease-in-out infinite; }.card-a{top:55px;right:5px}.card-b{bottom:50px;left:0;animation-delay:-1.3s}.card-c{bottom:5px;right:35px;animation-delay:-2.4s}
-    @keyframes spin { from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)} } @keyframes orbit { to{transform:rotateX(66deg) rotateZ(340deg)} } @keyframes float { 50%{transform:translateY(-12px)} }
-    .section-title { text-align:center; max-width:720px; margin:0 auto 48px; }.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}.section-title h2{font-size:clamp(32px,4vw,44px);letter-spacing:-1.2px;margin-bottom:10px}.section-title p{color:var(--muted)}
-    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }.card { background:linear-gradient(145deg,rgba(18,30,52,.96),rgba(11,20,37,.96)); border:1px solid rgba(159,176,204,.16); border-radius:17px; padding:27px; transition:.25s; }.card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.65);box-shadow:0 18px 35px rgba(0,0,0,.2)}.icon{font-size:27px;margin-bottom:13px}.card h3{margin-bottom:9px;font-size:19px}.card p{font-size:14px;color:var(--muted)}
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:start; }.about-copy p{color:var(--muted);margin-bottom:16px}.skills{display:flex;flex-wrap:wrap;gap:10px}.skill{border:1px solid #33435e;background:rgba(18,30,52,.7);padding:8px 12px;border-radius:8px;font-size:13px;color:#d8e5f7}
-    .music-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}.music-feature{padding:34px;border-radius:18px;background:linear-gradient(135deg,#24134d,#0c2345 58%,#0d1b31);border:1px solid rgba(139,92,246,.5);position:relative;overflow:hidden}.music-feature::after{content:"♫";position:absolute;right:20px;bottom:-58px;font-size:190px;color:rgba(125,211,252,.12);line-height:1}.music-feature h3{font-size:27px;margin-bottom:10px;position:relative}.music-feature p{color:#c1cbe0;position:relative;margin-bottom:22px}.music-tags{display:flex;flex-wrap:wrap;gap:8px;position:relative}.music-tags span{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px}.track-list{display:grid;gap:13px}.track{padding:19px 20px;border:1px solid rgba(159,176,204,.16);border-radius:13px;background:var(--panel-2);display:flex;align-items:center;justify-content:space-between;gap:15px}.track b{display:block}.track small{color:var(--muted)}.play{border:0;width:37px;height:37px;border-radius:50%;background:var(--cyan);color:#06111d;font-weight:800;cursor:pointer}
-    .workflow { display:grid; grid-template-columns:repeat(5,1fr); align-items:center; gap:8px; }.flow-card{background:var(--panel);border:1px solid rgba(159,176,204,.16);border-radius:15px;padding:23px 14px;text-align:center;min-height:157px;display:grid;place-items:center;align-content:center;gap:8px}.flow-icon{font-size:31px}.flow-card strong{font-size:15px}.flow-card small{font-size:12px;color:var(--muted)}.arrow{color:var(--cyan);font-size:27px;text-align:center;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.4;transform:translateX(4px)}}
-    .dashboard { margin-top:30px; display:grid; grid-template-columns:1.25fr .75fr; gap:20px; }.dashboard-panel{border:1px solid rgba(159,176,204,.17);background:#0d172a;border-radius:16px;padding:23px}.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.dash-head small{color:var(--green)}.chart{height:150px;display:flex;align-items:flex-end;gap:14px;padding:15px 8px 0;border-bottom:1px solid #293852}.bar{width:13%;background:linear-gradient(to top,var(--cyan),var(--violet));border-radius:7px 7px 0 0;position:relative}.bar::after{content:attr(data-day);position:absolute;bottom:-26px;font-size:10px;color:var(--muted);left:50%;transform:translateX(-50%)}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{padding:18px;border:1px solid #26364e;border-radius:12px}.kpi b{display:block;font-size:27px;color:var(--cyan)}.kpi small{color:var(--muted)}
-    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.step{text-align:center;padding:18px}.number{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 15px;border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);background:#13254d;font-weight:800}.step p{color:var(--muted);font-size:14px;margin-top:7px}
-    .contact{max-width:770px;margin:auto;text-align:center;padding:52px 30px;border:1px solid rgba(56,189,248,.3);border-radius:21px;background:radial-gradient(circle at top,rgba(56,189,248,.14),transparent 55%),var(--panel)}.contact h2{font-size:37px}.contact p{color:var(--muted);margin:15px auto 24px;max-width:570px}footer{border-top:1px solid rgba(159,176,204,.15);padding:25px 0;text-align:center;color:#70829e;font-size:13px}
-    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
-    @media(max-width:820px){.nav-links{display:none}.hero-grid,.about-grid,.music-layout,.dashboard{grid-template-columns:1fr}.hero{padding:80px 0}.visual{min-height:370px;order:-1}.grid-3{grid-template-columns:1fr 1fr}.workflow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.process{grid-template-columns:1fr 1fr}}
-    @media(max-width:520px){section{padding:68px 0}.grid-3,.process{grid-template-columns:1fr}.cube-wrap,.cube,.face{width:140px;height:140px}.front{transform:translateZ(70px)}.back{transform:rotateY(180deg) translateZ(70px)}.right{transform:rotateY(90deg) translateZ(70px)}.left{transform:rotateY(-90deg) translateZ(70px)}.top{transform:rotateX(90deg) translateZ(70px)}.bottom{transform:rotateX(-90deg) translateZ(70px)}.visual{min-height:315px}.orbit.one{width:280px}.orbit.three{width:310px;height:310px}.card-a{right:-4px}.card-b{left:-4px}.contact{padding:40px 19px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prajwal Gupta, quality assurance and manufacturing</title>
+<meta name="claude:search" content="Personal portfolio website of Prajwal Gupta, a quality assurance and manufacturing professional. Scroll to fly into a 3D ring of illustrated cards and walk past each skill with the character, then read projects, experience, skills and education. Cobalt blue, white and yellow.">
+<meta name="description" content="Prajwal Gupta is a quality assurance and manufacturing professional with 7+ years in medical devices: inspection, RCA and CAPA, SOPs, 3D-printed prosthetics, Kaizen, dashboards and automation.">
+<meta name="theme-color" content="#2340e0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23ffd21f' stroke='%232340e0' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav><div class="container nav-content"><a class="logo" href="#home">Prajwal<span>.</span></a><ul class="nav-links"><li><a href="#services">Services</a></li><li><a href="#automation">Automation</a></li><li><a href="#music">Music</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
-  <main>
-    <section class="hero" id="home"><div class="container hero-grid"><div><div class="tag">QUALITY • AUTOMATION • DATA • MUSIC</div><h1>Quality that makes<br><span>processes better.</span></h1><p class="hero-copy">I help businesses build practical quality systems, automate routine workflows, and turn operational data into clear Power BI dashboards.</p><div class="buttons"><a class="btn btn-primary" href="#services">Explore Services</a><a class="btn btn-secondary" href="#contact">Work With Me</a></div></div><div class="visual" aria-label="Rotating 3D quality cube"><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div><div class="cube-wrap"><div class="cube"><div class="face front">QA</div><div class="face back">SOP</div><div class="face right">RCA</div><div class="face left">KPI</div><div class="face top">CAPA</div><div class="face bottom">DATA</div></div></div><div class="float-card card-a">✓ Quality systems</div><div class="float-card card-b">⚡ Automation</div><div class="float-card card-c">▥ Power BI</div></div></div></section>
-    <section id="services"><div class="container"><div class="section-title"><div class="eyebrow">Services</div><h2>Practical solutions that scale</h2><p>From factory-floor documentation to connected reporting workflows.</p></div><div class="grid-3"><article class="card"><div class="icon">📋</div><h3>SOP & Work Instructions</h3><p>Clear, usable SOPs and documentation designed for real production teams.</p></article><article class="card"><div class="icon">🔍</div><h3>Inspection Checklists</h3><p>Incoming, in-process and final inspection formats tailored to your process.</p></article><article class="card"><div class="icon">🛠️</div><h3>RCA & CAPA</h3><p>Structured root-cause analysis and corrective-action documentation.</p></article><article class="card"><div class="icon">⚡</div><h3>Workflow Automation</h3><p>Automate updates, approvals, notifications and team reporting.</p></article><article class="card"><div class="icon">📊</div><h3>Power BI Dashboards</h3><p>Live KPI dashboards that turn operational data into decisions.</p></article><article class="card"><div class="icon">📈</div><h3>Quality Improvement</h3><p>Process improvement using QC tools, Lean and Six Sigma thinking.</p></article></div></div></section>
-    <section id="automation"><div class="container"><div class="section-title"><div class="eyebrow">Automation & analytics</div><h2>From message to management insight</h2><p>A simple connected workflow that keeps data current without manual follow-up.</p></div><div class="workflow"><div class="flow-card"><div class="flow-icon">💬</div><strong>Slack</strong><small>Team submits update</small></div><div class="arrow">→</div><div class="flow-card"><div class="flow-icon">⚙️</div><strong>Automation</strong><small>Validate & route data</small></div><div class="arrow">→</div><div class="flow-card"><div class="flow-icon">📄</div><strong>Google Sheets</strong><small>Central activity log</small></div></div><div class="dashboard"><div class="dashboard-panel"><div class="dash-head"><strong>Power BI — Quality Overview</strong><small>● Live data</small></div><div class="chart"><div class="bar" data-day="Mon" style="height:42%"></div><div class="bar" data-day="Tue" style="height:67%"></div><div class="bar" data-day="Wed" style="height:51%"></div><div class="bar" data-day="Thu" style="height:82%"></div><div class="bar" data-day="Fri" style="height:72%"></div><div class="bar" data-day="Sat" style="height:91%"></div></div></div><div class="dashboard-panel"><div class="dash-head"><strong>Key metrics</strong></div><div class="kpis"><div class="kpi"><b>98.4%</b><small>Quality score</small></div><div class="kpi"><b>24</b><small>Open actions</small></div><div class="kpi"><b>3.1d</b><small>Avg. closure</small></div><div class="kpi"><b>↓18%</b><small>Defects</small></div></div></div></div></div></section>
-    <section id="music"><div class="container"><div class="section-title"><div class="eyebrow">Music</div><h2>Also creating through music</h2><p>Explore my music work, releases and creative side.</p></div><div class="music-layout"><div class="music-feature"><h3>Music by Prajwal</h3><p>Add your own artist description here—such as singer, producer, DJ, songwriter, or instrumental artist.</p><div class="music-tags"><span>Original music</span><span>New releases</span><span>Live sessions</span></div></div><div class="track-list"><div class="track"><div><b>Featured Release 01</b><small>Add title and Spotify / YouTube link</small></div><a class="play" href="#" aria-label="Add music link">▶</a></div><div class="track"><div><b>Featured Release 02</b><small>Add title and Spotify / YouTube link</small></div><a class="play" href="#" aria-label="Add music link">▶</a></div><div class="track"><div><b>Featured Release 03</b><small>Add title and Spotify / YouTube link</small></div><a class="play" href="#" aria-label="Add music link">▶</a></div></div></div></div></section>
-    <section id="about"><div class="container"><div class="section-title"><div class="eyebrow">About</div><h2>Quality-minded. System-driven. Creative.</h2></div><div class="about-grid"><div class="about-copy"><p>I am a Quality Engineer with experience in manufacturing and quality management. My focus is on creating systems that are practical, clear and easy for teams to use.</p><p>I combine quality documentation, process improvement, workflow automation and dashboard reporting to help businesses operate with confidence.</p></div><div><h3 style="margin-bottom:18px">Skills & expertise</h3><div class="skills"><span class="skill">Quality Assurance</span><span class="skill">SOP</span><span class="skill">RCA</span><span class="skill">CAPA</span><span class="skill">Inspection</span><span class="skill">Excel</span><span class="skill">Google Sheets</span><span class="skill">Slack Workflows</span><span class="skill">Power BI</span><span class="skill">Automation</span><span class="skill">Six Sigma</span><span class="skill">Music</span></div></div></div></div></section>
-    <section><div class="container"><div class="section-title"><div class="eyebrow">Process</div><h2>How I work</h2></div><div class="process"><div class="step"><div class="number">01</div><h3>Understand</h3><p>Learn your goals, process and current challenge.</p></div><div class="step"><div class="number">02</div><h3>Analyze</h3><p>Find the gap, data need or workflow bottleneck.</p></div><div class="step"><div class="number">03</div><h3>Build</h3><p>Create clear documents, automations or dashboards.</p></div><div class="step"><div class="number">04</div><h3>Deliver</h3><p>Hand over practical, usable final work.</p></div></div></div></section>
-    <section id="contact"><div class="container"><div class="contact"><h2>Let’s work together</h2><p>Need help with quality systems, automation, dashboards or creative music projects? Let’s discuss your requirement.</p><div class="buttons" style="justify-content:center"><a class="btn btn-primary" href="https://www.linkedin.com/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn btn-secondary" href="#services">View Services</a></div></div></div></section>
-  </main>
-  <footer><div class="container">© 2026 Prajwal Gupta. Quality, Automation & Music.</div></footer>
+<a class="skip" href="#projects">Skip the 3D tour</a>
+
+<header>
+  <a class="name" href="#top">Prajwal Gupta</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a class="solid" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="tour" id="tour" aria-label="What I do">
+    <div class="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+
+      <div class="intro" id="intro">
+        <h1>Prajwal Gupta</h1>
+        <p>I make sure things are made right.</p>
+        <p class="hint">Scroll to step inside</p>
+      </div>
+
+      <!-- One item per card in the ring. Keep the order the same as ART in scene.js. -->
+      <ol class="captions" id="captions">
+        <li><h2>Incoming inspection</h2><p>IQC, AQL sampling, and dimensional and visual checks that stop out-of-spec material before it reaches production.</p></li>
+        <li><h2>Root cause and CAPA</h2><p>I trace product, supplier and process issues to their cause, then follow the corrective action until it closes.</p></li>
+        <li><h2>SOPs and work instructions</h2><p>Checklists, procedures and quality records that technicians can follow on the floor.</p></li>
+        <li><h2>3D-printed prosthetics</h2><p>I have printed, finished, assembled and repaired prosthetic legs. Now I assure their quality.</p></li>
+        <li><h2>Kaizen, 5S and Poka-Yoke</h2><p>Jigs, error-proofing and quicker changeovers that remove the mistake instead of catching it later.</p></li>
+        <li><h2>KPI dashboards</h2><p>Inspections, material acceptance and non-conformances, tracked in Excel, Google Sheets and Power BI.</p></li>
+        <li><h2>Workflow automation</h2><p>An update posted in Slack gets checked, routed and logged in a sheet, with no manual follow-up.</p></li>
+        <li><h2>Music</h2><p>Away from the factory floor, I make music.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <h2>Selected projects</h2>
+      <article class="lead">
+        <p class="figure">20 min</p>
+        <div>
+          <h3>Saved on each socket</h3>
+          <p>I introduced an alignment jig for prosthetic assembly. It was reported to cut assembly time by about 20 minutes per socket, and it improved alignment quality.</p>
+        </div>
+      </article>
+      <div class="rows">
+        <article><h3>Prosthetic quality inspection</h3><p>Introduced daily inspection checklists and post-print strength testing, to reduce defects found at delivery.</p></article>
+        <article><h3>Filament storage SOP</h3><p>Wrote the handling and storage procedure for printing filament, with incubation monitored at 52–53°C.</p></article>
+        <article><h3>Incoming material checks</h3><p>Designed the inspection checkpoints that identify out-of-specification filament before production.</p></article>
+        <article><h3>Cutter breakage and changeover</h3><p>At Hollister, investigated recurring cutter breakage and supported Poka-Yoke and tool-design improvements.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience" id="experience">
+    <div class="wrap">
+      <h2>7+ years on the factory floor</h2>
+      <ol class="jobs">
+        <li>
+          <p class="when">Now</p>
+          <div>
+            <h3>Assistant Manager, Quality Assurance</h3>
+            <p class="where">Instalimb India, Haryana</p>
+            <p>I manage incoming inspection, production quality and documentation for 3D-printed prosthetics. I also run root cause analysis, look after traceability and FIFO, and train technicians to identify defects.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2023–2024</p>
+          <div>
+            <h3>Senior Production Technician</h3>
+            <p class="where">Instalimb India, Haryana</p>
+            <p>Made prosthetic legs with 3D printing and conventional methods, kept the printers running, and inspected each product for quality and fit.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2019–2022</p>
+          <div>
+            <h3>Production Supervisor</h3>
+            <p class="where">Hollister Medical India, Bawal</p>
+            <p>Supervised daily production and about 120 associates. Put Kaizen and Poka-Yoke improvements in place, and supported cost reduction.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div class="wrap">
+      <h2>Everything I work with</h2>
+      <dl>
+        <div><dt>Quality</dt><dd>Quality assurance and control, IQC, AQL inspection, dimensional and visual inspection, supplier quality, non-conformance management, internal audits</dd></div>
+        <div><dt>Problem solving</dt><dd>RCA, CAPA, Kaizen, 5S, Poka-Yoke, Six Sigma thinking</dd></div>
+        <div><dt>Production</dt><dd>3D printing, prosthetic manufacturing, production supervision, material traceability, FIFO</dd></div>
+        <div><dt>Documents and data</dt><dd>SOPs, work instructions, quality records, KPI reporting, Power BI dashboards</dd></div>
+        <div><dt>Tools</dt><dd>Excel, Google Sheets, Slack workflows, Zoho, SAP (basic), QMUS</dd></div>
+        <div><dt>Languages</dt><dd>Hindi, English</dd></div>
+        <div><dt>Education</dt><dd>B.Tech, J.S. University, Shikohabad, 2024 (82%)<br>Diploma, Prasad Polytechnic, Jaunpur, 2019 (74%)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Need someone who cares about quality?</h2>
+        <p>I am based in New Delhi and Gurugram, and open to roles in quality assurance, quality engineering and supplier quality.</p>
+        <ul class="links">
+          <!-- Add more profiles by copying this line. -->
+          <li><a href="https://github.com/prajwalgupta89-coder" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <img src="assets/three.webp" alt="Prajwal Gupta, standing, in a dark jacket and glasses" width="320" height="760" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<script type="module" src="scene.js"></script>
 </body>
 </html>
